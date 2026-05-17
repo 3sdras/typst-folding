@@ -1,0 +1,50 @@
+{
+  "name": "typst-folding",
+  "displayName": "Typst Folding",
+  "description": "Folding de seções, comentários e blocos para documentos Typst",
+  "version": "0.1.0",
+  "publisher": "3sdras",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:typst"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "typst",
+        "extensions": [".typ"],
+        "aliases": ["Typst", "typst"]
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "editor.toggleFold",
+        "key": "alt+z",
+        "mac": "alt+z",
+        "when": "editorTextFocus && editorLangId == typst"
+      },
+      {
+        "command": "editor.foldAll",
+        "key": "alt+shift+z",
+        "mac": "alt+shift+z",
+        "when": "editorTextFocus && editorLangId == typst"
+      },
+      {
+        "command": "editor.unfoldAll",
+        "key": "alt+ctrl+z",
+        "mac": "alt+ctrl+z",
+        "when": "editorTextFocus && editorLangId == typst"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "npm run compile && node scripts/install-local.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.70.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
